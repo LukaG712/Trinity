@@ -1664,7 +1664,11 @@ function App() {
 
   return (
     <div className="app-shell">
-
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((n) => <span key={n}>{["No account", "Saved in your browser", "Your data", "Your device", "Private by default"].map((t) => <b key={t}>{t}</b>)}</span>)}
+        </div>
+      </div>
       <main className="main-area">
         <header className={`topbar ${scrolled ? "scrolled" : ""}`}>
           <div className="topbar-left">
@@ -1687,6 +1691,11 @@ function App() {
             <button className="icon-btn" onClick={() => { setSettingsOpen(true); setCollectionsOpen(false); }} aria-label="Open preferences" title="Preferences"><Settings2 size={17} /></button>
           </div>
         </header>
+        <div className="stat-strip" role="status">
+          <span><b>{wishlist.items.length}</b> {wishlist.items.length === 1 ? "idea" : "ideas"}</span>
+          <span><b>{wishlist.groups.length}</b> {wishlist.groups.length === 1 ? "collection" : "collections"}</span>
+          <span><b>{displayMoney(totalEur)}</b> estimated</span>
+        </div>
         <Sidebar
           wishlistGroups={wishlist.groups}
           selectedGroup={selectedGroup}
@@ -1725,7 +1734,11 @@ function App() {
           <section className="welcome" data-reveal>
             <div className="welcome-copy">
               <span className="eyebrow">{selectedGroupData ? "COLLECTION" : "PERSONAL SPACE"}</span>
-              <h1>{selectedGroupData ? selectedGroupData.name : "Your wishlist"}</h1>
+              {(() => {
+                const [first, ...rest] = (selectedGroupData ? selectedGroupData.name : "Your wishlist").split(" ");
+                return <h1><span className="h1-a">{first}</span>{rest.length > 0 && <> <span className="h1-b">{rest.join(" ")}</span></>}</h1>;
+              })()}
+              <div className="sticker" aria-hidden="true">Stays on<br />your device</div>
               <p>Save ideas and keep track of what matters to you.</p>
               <div className="welcome-actions">
                 <button className="primary-btn" onClick={addNewItem} disabled={!wishlist.groups.length || Boolean(cacheIssue) || sharedWishlistMode}><Plus size={17} /> Add idea</button>
